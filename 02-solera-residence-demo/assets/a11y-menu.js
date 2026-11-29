@@ -1,12 +1,16 @@
 /* ameizing accessibility menu (our own, no third party, no tracking).
    One file, loaded on every page: <script src="/assets/a11y-menu.js" defer></script>
    Optional data-statement="URL" on the tag points the menu's link at that site's own statement.
+   Optional data-look="outline": white outline icon that turns dark over light sections.
+   Optional data-host="CSS selector": the button sits inside that element (e.g. header); put data-a11y-before on the element it should precede.
    It does not replace building to IS 5568 / WCAG AA; it adds visitor preferences on top.
    Settings are kept only in this browser (localStorage "ameizing_a11y"). */
 (function () {
   if (window.__amzA11y) return; window.__amzA11y = true;
   var KEY = 'ameizing_a11y', SIZES = [1, 1.15, 1.3, 1.5];
   var ME = document.currentScript, STATEMENT = (ME && ME.getAttribute('data-statement')) || '';   // optional: link to this site's own statement
+  var HOST = (ME && ME.getAttribute('data-host')) || '';   // optional: CSS selector; the button sits inside that element (e.g. the site header) instead of floating
+  var LOOK = (ME && ME.getAttribute('data-look')) || '';   // optional: "outline" = white outline icon, dark over light sections (matches a site's own floating buttons)
   var T = {
     en: { open: 'Accessibility menu', title: 'Accessibility', size: 'Text size', smaller: 'Smaller text', larger: 'Larger text',
       contrast: 'High contrast', gray: 'Black and white', font: 'Readable font', space: 'Text spacing', links: 'Highlight links',
@@ -41,6 +45,12 @@
     '#a11y-root *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Arial,"Noto Sans Hebrew","Noto Sans Arabic",sans-serif;letter-spacing:0;line-height:1.35}',
     '#a11y-btn{position:fixed;right:16px;bottom:16px;z-index:9000;width:52px;height:52px;border-radius:50%;background:#111;color:#fff;border:2px solid #d9b56c;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:5px 5px 0 rgba(0,0,0,.2);padding:0}',
     '#a11y-btn svg{width:30px;height:30px;display:block}',
+    '#a11y-root.a11y-outline #a11y-btn{width:56px;height:56px;right:22px;bottom:22px;background:transparent;border:2px solid #fff;color:#fff;box-shadow:none;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.2))}',
+    '#a11y-root.a11y-outline #a11y-btn svg{width:32px;height:32px}',
+    '#a11y-root.a11y-outline.on-light #a11y-btn{border-color:#1d1a17;color:#1d1a17}',
+    '#a11y-root.a11y-outline #a11y-panel{right:22px;bottom:88px}',
+    '#a11y-btn.a11y-hosted{position:static;right:auto;bottom:auto;width:auto;height:auto;background:none;border:0;box-shadow:none;filter:none;color:inherit;padding:4px;border-radius:6px;line-height:0}',
+    '#a11y-btn.a11y-hosted svg{width:1em;height:1em}',
     '#a11y-btn:focus-visible,#a11y-panel button:focus-visible,#a11y-panel a:focus-visible{outline:3px solid #ffd400;outline-offset:2px}',
     '#a11y-panel{position:fixed;right:16px;bottom:80px;z-index:9001;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow:auto;background:#fff;color:#111;border:2px solid #111;border-radius:14px;padding:14px;box-shadow:6px 6px 0 rgba(0,0,0,.2);font-size:15px}',
     '#a11y-panel[hidden]{display:none}',
@@ -145,6 +155,33 @@
   document.body.appendChild(wrap);
   var btn = wrap.querySelector('#a11y-btn'), panel = wrap.querySelector('#a11y-panel'), guide = wrap.querySelector('#a11y-guide');
 
+  /* outline look: white over photos and dark areas, dark over light sections */
+  var hostEl = HOST ? document.querySelector(HOST) : null;
+  if (hostEl) {                                   // button lives in the site's header; the panel opens under it
+    btn.classList.add('a11y-hosted'); wrap.classList.add('a11y-has-host');
+    var before = hostEl.querySelector('[data-a11y-before]');
+    if (before) hostEl.insertBefore(btn, before); else hostEl.appendChild(btn);
+  }
+  if (LOOK === 'outline' && !hostEl) {
+    wrap.classList.add('a11y-outline');
+    var _c = document.createElement('canvas').getContext('2d');
+    var lum = function (str) { _c.fillStyle = '#000'; _c.fillStyle = str; var m = _c.fillStyle;
+      if (m[0] === '#') return [parseInt(m.substr(1, 2), 16), parseInt(m.substr(3, 2), 16), parseInt(m.substr(5, 2), 16), 1];
+      var p = m.match(/[\d.]+/g) || [0, 0, 0, 0]; return [+p[0], +p[1], +p[2], p[3] === undefined ? 1 : +p[3]]; };
+    var behindIsLight = function () {
+      var r = btn.getBoundingClientRect(), st = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      for (var i = 0; i < st.length; i++) { var el = st[i];
+        if (wrap.contains(el)) continue;
+        if (/^(IMG|VIDEO|PICTURE|CANVAS|IFRAME)$/.test(el.tagName)) return false;
+        var cs = getComputedStyle(el); if (cs.backgroundImage && cs.backgroundImage !== 'none') return false;
+        var c = lum(cs.backgroundColor); if (c[3] > 0.5) return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 > 0.6; }
+      return true; };
+    var _t = 0, lookCheck = function () { _t = 0; wrap.classList.toggle('on-light', behindIsLight()); };
+    addEventListener('scroll', function () { if (!_t) _t = setTimeout(lookCheck, 60); }, { passive: true });
+    addEventListener('resize', lookCheck); addEventListener('load', lookCheck); lookCheck();
+    setInterval(function () { if (!document.hidden) lookCheck(); }, 1000);
+  }
+
   function render() {
     btn.setAttribute('aria-label', t('open'));
     wrap.querySelector('#a11y-h').textContent = t('title');
@@ -162,7 +199,15 @@
     panel.dir = root.dir || 'ltr'; panel.lang = lang();
   }
 
-  function openPanel() { panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); wrap.querySelector('#a11y-h').focus(); }
+  function placePanel() {
+    if (!hostEl) return;
+    var r = btn.getBoundingClientRect(), w = panel.offsetWidth;
+    panel.style.top = Math.round(r.bottom + 10) + 'px'; panel.style.bottom = 'auto';
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+    panel.style.left = Math.round(left) + 'px'; panel.style.right = 'auto';
+    panel.style.maxHeight = 'calc(100vh - ' + Math.round(r.bottom + 24) + 'px)';
+  }
+  function openPanel() { panel.hidden = false; placePanel(); btn.setAttribute('aria-expanded', 'true'); wrap.querySelector('#a11y-h').focus(); }
   function closePanel(focusBtn) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
   btn.addEventListener('click', function () { panel.hidden ? openPanel() : closePanel(false); });
   wrap.querySelector('.a-x').addEventListener('click', function () { closePanel(true); });
@@ -173,7 +218,7 @@
   });
   wrap.querySelector('.a-reset').addEventListener('click', function () { state = { size: 0 }; save(); applyAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) closePanel(true); });
-  document.addEventListener('click', function (e) { if (!panel.hidden && !wrap.contains(e.target)) closePanel(false); });
+  document.addEventListener('click', function (e) { if (!panel.hidden && !wrap.contains(e.target) && !btn.contains(e.target)) closePanel(false); });
   document.addEventListener('mousemove', function (e) { if (state.guide) guide.style.top = e.clientY + 'px'; }, { passive: true });
 
   // labels follow the page language toggle
