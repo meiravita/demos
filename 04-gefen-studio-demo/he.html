@@ -334,5 +334,6 @@ footer{background:var(--black);color:var(--cream);padding:14vh 0 0;margin-top:14
 document.querySelectorAll('h1,h2,h3').forEach(function(h){if(!h.children.length)return;
 var t=[].map.call(h.childNodes,function(n){return n.textContent}).join(' ').replace(/\s+/g,' ').replace(/\s+([.,!?:])/g,'$1').trim();
 if(t)h.setAttribute('aria-label',t)});</script>
+<script src="assets/a11y-menu.js" data-statement="https://ameiz.ing/accessibility/" defer></script>
 </body>
 </html>
