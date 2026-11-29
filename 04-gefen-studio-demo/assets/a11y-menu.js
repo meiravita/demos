@@ -156,11 +156,19 @@
   var btn = wrap.querySelector('#a11y-btn'), panel = wrap.querySelector('#a11y-panel'), guide = wrap.querySelector('#a11y-guide');
 
   /* outline look: white over photos and dark areas, dark over light sections */
-  var hostEl = HOST ? document.querySelector(HOST) : null;
+  /* data-host: one or more selectors separated by "|", tried in order; the first VISIBLE match wins.
+     Re-checked when the page language changes (legal pages show a different header per language). */
+  var vis = function (el) { return el === document.body || !!(el.offsetParent || el.getClientRects().length); };
+  var findHost = function () { if (!HOST) return null; var sels = HOST.split('|');
+    for (var i = 0; i < sels.length; i++) { var all = document.querySelectorAll(sels[i].trim());
+      for (var j = 0; j < all.length; j++) if (vis(all[j])) return all[j]; } return null; };
+  var hostEl = findHost();
+  var placeBtn = function () { var h = findHost(); if (!h) return; hostEl = h;
+    var before = h.querySelector('[data-a11y-before]');
+    if (btn.parentNode !== h) { if (before) h.insertBefore(btn, before); else h.appendChild(btn); } };
   if (hostEl) {                                   // button lives in the site's header; the panel opens under it
-    btn.classList.add('a11y-hosted'); wrap.classList.add('a11y-has-host');
-    var before = hostEl.querySelector('[data-a11y-before]');
-    if (before) hostEl.insertBefore(btn, before); else hostEl.appendChild(btn);
+    btn.classList.add('a11y-hosted'); wrap.classList.add('a11y-has-host'); placeBtn();
+    new MutationObserver(function () { setTimeout(placeBtn, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
   if (LOOK === 'outline' && !hostEl) {
     wrap.classList.add('a11y-outline');
