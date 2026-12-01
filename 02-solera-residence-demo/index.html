@@ -100,6 +100,16 @@ section.alt{background:var(--cream-alt)}
 .reason .sec-num{display:block;margin-bottom:12px}
 .reason h3{font-family:var(--disp);font-size:clamp(22px,2.2vw,30px);text-transform:uppercase;letter-spacing:.04em;line-height:1.15;margin-bottom:14px}
 .reason p{color:var(--ink-soft);max-width:34ch}
+/* concept section centered */
+#concept{text-align:center}
+#concept .fill{margin-left:auto;margin-right:auto}
+#concept .fill-side{justify-content:center}
+/* purple reasons section */
+section.alt.plum{background:var(--plum);color:var(--cream)}
+section.alt.plum .label,section.alt.plum .sec-num,section.alt.plum .reason .sec-num{color:color-mix(in srgb,var(--cream) 72%,transparent)}
+section.alt.plum .reason{border-top-color:rgba(243,241,234,.26)}
+section.alt.plum .reason h3{color:var(--cream)}
+section.alt.plum .reason p{color:color-mix(in srgb,var(--cream) 80%,transparent)}
 
 /* ---------- full-width image band ---------- */
 .band-img{line-height:0}
@@ -277,7 +287,7 @@ section.alt{background:var(--cream-alt)}
   </div>
 
   <!-- REASONS -->
-  <section class="wrap alt">
+  <section class="wrap alt plum">
     <div class="sec-head rv">
       <span class="label">Three reasons to choose Solera</span>
       <span class="sec-num">01</span>
