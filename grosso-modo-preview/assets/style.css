@@ -1,0 +1,116 @@
+/* grosso-modo.art: plain HTML rebuild of the Wix site and its archive (ameizing, 12.2026). No outside code. */
+@font-face{font-family:"Space Grotesk";src:url(/grosso-modo-preview/assets/fonts/spacegrotesk-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Jost";src:url(/grosso-modo-preview/assets/fonts/jost-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Space Grotesk",Arial,sans-serif;color:#000;background:#fff;overflow-x:hidden}
+body.main{font-family:Jost,Arial,sans-serif;background:#2a1f30;color:#fff}
+.skip{position:absolute;left:-9999px;top:8px;z-index:1000;background:#000;color:#fff;padding:10px 14px;font-size:16px}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #e2185b;outline-offset:2px}
+
+/* the canvas: Wix measured everything at 1178px; --k turns one Wix pixel into screen size */
+.cvw{container-type:inline-size;width:100%;overflow:hidden}
+.cv{--kb:0px;position:relative;width:calc(1178*var(--k));height:calc(var(--H)*var(--k));margin:0 auto}
+.main .cv{--k:min(1px,100cqw/1178)}      /* classic Wix: a fixed column, smaller screens scale down */
+.arch .cv{--k:min(1.2224px,100cqw/1178)} /* Wix Studio: fluid, up to 1440px wide */
+.band{display:contents}
+.wa{position:absolute;margin:0}
+.wl{pointer-events:none}
+.wbg{background-size:cover;background-position:center;background-repeat:no-repeat}
+.wp a,.wp{display:block}
+.wp img{display:block;width:100%;height:100%}
+.wv video,.wv iframe{display:block;width:100%;height:100%;object-fit:cover;border:0;background:#000}
+.wv{overflow:hidden}
+.vpause{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;letter-spacing:-2px;cursor:pointer;opacity:.75}
+.vpause:hover,.vpause:focus-visible{opacity:1}
+.vpause.paused{letter-spacing:0}
+.wsvg{display:block}
+.wsvg svg{display:block;width:100%;height:100%;overflow:visible}
+.wt{overflow-wrap:break-word}
+.wt p,.wt h1,.wt h2,.wt h3,.wt h4,.wt h5,.wt h6,.wt ul,.wt ol{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
+.wt ul,.wt ol{padding-left:1.3em}
+.wt a:hover{opacity:.75}
+.wt h1 a,.wt h2 a,.wt h3 a,.wt h4 a,.wt h5 a,.wt h6 a{text-decoration:none}
+.wlink{display:flex;align-items:center;text-decoration:none}
+.wbtn{display:flex;align-items:center;justify-content:center;font-size:max(12px,calc(16*var(--k) + var(--kb)));border:1px solid currentColor;color:#4b0b73}
+.wg a,.wg .gx{display:block;text-decoration:none;color:inherit}
+.wg img{display:block;width:100%;height:auto;object-fit:cover}
+.gcap{padding-top:calc(14*var(--k));font-size:max(12px,calc(13*var(--k) + var(--kb)));line-height:1.35}
+.gcap p{margin:0}
+.gcap .gt{font-size:max(12px,calc(17*var(--k) + var(--kb)));margin-bottom:calc(6*var(--k))}
+.gx:hover img{opacity:.85}
+
+/* archive menu: fixed to the bottom of the window, as on Wix */
+.anav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #000;border-bottom:1px solid #000}
+.anav ul{list-style:none;margin:0 auto;padding:0;display:flex;justify-content:space-between;max-width:1440px}
+.anav a{display:block;padding:12px 18px;text-decoration:none;font-size:clamp(14px,1.55vw,19px);letter-spacing:.02em;white-space:nowrap}
+.anav a[aria-current="page"]{color:#e76f6f}
+.anav a:hover{color:#e76f6f}
+body.arch{padding-bottom:56px}
+body.arch #a11y-btn{bottom:72px!important}
+
+.site-foot{font-size:14px;text-align:center;padding:10px 16px 14px}
+.main .site-foot{background:#2a1f30;color:#e7f9b2}
+.site-foot a{text-decoration:underline}
+
+/* lightbox */
+.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+.lb::backdrop{background:rgba(255,255,255,.97)}
+.lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 70px}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;width:auto;height:auto}
+.lb figcaption{margin-top:12px;text-align:center;font-size:15px;max-width:700px;white-space:pre-line}
+.lb figcaption strong{display:block;font-weight:500}
+.lb-close,.lb-prev,.lb-next{position:fixed;border:0;background:none;color:#000;font:300 44px/1 "Space Grotesk",Arial,sans-serif;cursor:pointer;padding:8px 14px}
+.lb-close{top:10px;right:16px}
+.lb-prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb-next{right:10px;top:50%;transform:translateY(-50%)}
+
+/* contact form (archive info page) */
+.wform{display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--k)) calc(20*var(--k));font-size:max(14px,calc(16*var(--k) + var(--kb)))}
+.wform label{display:flex;flex-direction:column;gap:6px}
+.wform .full{grid-column:1/-1}
+.wform input,.wform textarea{font:inherit;border:1px solid #8a8a8a;padding:8px 10px;background:#fff;border-radius:0}
+.wform textarea{min-height:calc(90*var(--k))}
+.wform button{grid-column:1/-1;font:inherit;background:#000;color:#fff;border:0;padding:10px;cursor:pointer}
+.wform button:hover{background:#333}
+
+/* accessibility statement */
+.statement{max-width:760px;margin:0 auto;padding:60px 20px 100px;font-size:17px;line-height:1.6}
+.statement h1{font-size:38px;font-weight:400;margin:0 0 24px}
+.statement h2{font-size:22px;font-weight:500;margin:32px 0 10px}
+
+/* phones: blocks fall into reading order */
+@media (max-width:760px){
+  .cvw{container-type:normal;overflow:visible}
+  .cv,.main .cv,.arch .cv{--k:.5px;--kb:8px;width:auto;height:auto;padding:0 18px 24px}
+  .wa{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;margin:0 0 14px}
+  .wf,.wl,.wbg{display:none}
+  .band{display:block;margin:0 -18px;padding:14px 18px 0;background:var(--bbg,transparent)}
+  .band.media{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;align-items:start}
+  .band.media>.wa{margin:0;min-width:0}
+  .band.media>.wa:only-child{grid-column:1/-1}
+  .wp.sm,.band.media>.wp.sm{width:44px!important;height:44px!important;aspect-ratio:auto}
+  .band.media:has(>.sm){display:flex;flex-wrap:wrap;gap:12px}
+  .band.media{padding-bottom:14px}
+  .wp,.wv{aspect-ratio:var(--ar)}
+  .wp img{height:100%;object-fit:cover}
+  .wsvg{width:44px!important;height:44px!important}
+  .wt{font-size:16px}
+  .wform{grid-template-columns:1fr}
+  .anav ul{overflow-x:auto;justify-content:flex-start}
+  .anav a{padding:12px 12px;font-size:14px}
+  .lb figure{padding:50px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.main .wt{letter-spacing:-.01em}  /* Jost runs a little wider than Wix's Brandon */
+.mapcard{background:#e8e6e1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:calc(10*var(--k));font-size:max(14px,calc(17*var(--k) + var(--kb)))}
+.mapcard p{margin:0}
+.mapcard .addr{font-size:max(16px,calc(26*var(--k) + var(--kb)));line-height:1.3}
+/* main page: the round arrow to the application form, as on Wix */
+.main a.wsvg svg{fill:#d9d9d9}
+.main a.wsvg{border-radius:50%;box-shadow:0 0 0 calc(8*var(--k)) #2a1f30,0 0 0 calc(9.5*var(--k)) #9a9a9a}
+@media (max-width:760px){.main a.wsvg{width:28px!important;height:28px!important;margin:10px 0 18px 10px;box-shadow:0 0 0 8px #2a1f30,0 0 0 9.5px #9a9a9a}}
+html:has(body.arch){scroll-padding-bottom:72px}  /* focus never hides under the fixed menu */
