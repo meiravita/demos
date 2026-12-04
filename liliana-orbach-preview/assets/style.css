@@ -1,0 +1,128 @@
+/* liliana-orbach.com rebuild. Values measured from the live Wix site (4.12.26). */
+@font-face{font-family:"Oswald";src:url(/liliana-orbach-preview/assets/fonts/oswald-latin.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Jura";src:url(/liliana-orbach-preview/assets/fonts/jura-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Jost";src:url(/liliana-orbach-preview/assets/fonts/jost-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(/liliana-orbach-preview/assets/fonts/opensans-latin.woff2) format("woff2");font-weight:300 800;font-stretch:75%;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Oswald",Arial,sans-serif;font-weight:200;font-size:14px;line-height:1.45;color:#000;background:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:980px;max-width:calc(100% - 32px);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:8px 14px;z-index:10}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid #561B3C;outline-offset:3px}
+
+/* header */
+.site-head{padding-top:60px;position:relative;z-index:2}
+.brand{margin:0;font-weight:500;font-size:34px;line-height:51px;color:#333;letter-spacing:0}
+.menu{list-style:none;margin:14px 0 0 -9px;padding:0;display:flex;flex-wrap:nowrap}
+.menu>li{position:relative;padding:0 7px}
+.menu>li>a{display:block;border-top:1px solid #fff;padding:13px 8.5px 0;font-size:14px;font-weight:400;line-height:22px;white-space:nowrap}
+.menu>li>a[aria-current="page"]{color:#E82107;border-top:4px solid #561B3C;padding-top:10px}
+.menu>li>a:hover{color:#E82107}
+.sub{list-style:none;margin:0;padding:0;position:absolute;left:15px;top:49px}
+.menu>li:nth-child(5) .sub{left:21px}
+.sub li a{display:block;font-size:13px;font-weight:300;line-height:19px;white-space:nowrap}
+.sub li a:hover,.sub li a[aria-current="page"]{color:#E82107}
+
+/* footer */
+.site-foot{padding:40px 0 22px}
+.site-foot p{margin:0;font-size:14px;font-weight:200;color:#2B0D1E}
+
+/* home: the paper photo fills the whole page, anchored bottom right */
+body.home{background:#c9ccd0 url(/liliana-orbach-preview/assets/img/home-paper-1920.jpg) right bottom/cover no-repeat;min-height:1009px;display:flex;flex-direction:column}
+body.home main{flex:1}
+body.home .home-space{min-height:600px}
+@media (max-width:1010px){.menu{flex-wrap:wrap}}
+@media (max-width:760px){
+  body.home{background-image:url(/liliana-orbach-preview/assets/img/home-paper-1100.jpg);min-height:100vh}
+  body.home .home-space{min-height:0}
+  .site-head{padding-top:28px}
+  .brand{font-size:28px;line-height:40px}
+  .menu{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+  .menu>li{padding:0}
+  .menu>li.has-sub{grid-column:1/-1}
+  .menu>li>a{padding:8px 0 0}
+  .sub{padding:2px 0 4px 12px!important;columns:2;column-gap:16px}
+  .sub li a{padding:3px 0}
+  .menu>li{padding-bottom:6px}
+  .sub{position:static;padding:6px 0 0}
+}
+/* inner pages: Wix layout kept box for box (values from the live page at 1032px) */
+body.wix main{display:block;padding-top:179px}
+.ws{position:relative}
+.wcol{position:relative;width:980px;margin:0 auto;height:100%}
+.wa{position:absolute}
+.wt p,.wt h1,.wt h2,.wt h3,.wt h4,.wt h5,.wt h6,.wt ul,.wt ol{margin:0}
+.wt ul,.wt ol{padding-left:1.3em}
+.wt a{text-underline-offset:2px}
+.wt{overflow-wrap:anywhere}
+.wt a:hover{color:#E82107}
+.wp img,.wp a{width:100%;height:100%;display:block}
+.wv video,.wv iframe{width:100%;height:100%;display:block;border:0;background:#000}
+.wb{display:flex;align-items:center;justify-content:center;font-size:13px;color:#000;border:1px solid #000}
+.wb.circle{border-radius:50%;border:0;background:transparent;box-shadow:0 1px 4px rgba(0,0,0,.6);font:200 15px/1 Oswald,Arial,sans-serif;color:#000}
+.wb.circle.cream{background:rgba(244,241,143,.32);font-size:18px;font-weight:400;color:#666}
+.wb.circle:hover{color:#E82107}
+.wb:hover{color:#E82107;border-color:#E82107}
+body.bare main{padding-top:0}
+body.wix .site-foot{padding-top:58px}
+body.bare{background:#b0b0b0}
+body.pg-contact{background:#fff url(/liliana-orbach-preview/assets/img/contact-bg.png) center/cover fixed no-repeat}
+.pg .g-i{border:6px solid #000;box-sizing:border-box;background:#fff}
+.wform{border:1px solid #fff;padding:12px 8px 14px;font-family:Jura,Arial,sans-serif;color:#fff;font-size:12px;display:flex;flex-direction:column;gap:8px}
+.wform h2{margin:0;font:400 20px/1.2 Oswald,Arial,sans-serif}
+.wform p{margin:0;font-size:13px;line-height:1.4}
+.wform .wf-kicker{font-size:12px}
+.wform label{display:flex;flex-direction:column;gap:4px;font-size:12px;flex:1}
+.wform .wf-row{display:flex;gap:10px}
+.wform input,.wform textarea{font:14px Arial,sans-serif;border:1px solid #fff;background:rgba(255,255,255,.9);padding:5px 6px;color:#000;border-radius:0}
+.wform button{align-self:flex-start;border:1px solid #fff;background:transparent;color:#fff;border-radius:50px;padding:6px 12px;font:12px Arial,sans-serif;cursor:pointer}
+.wform button:hover{background:#fff;color:#000}
+.wb.pill{border-radius:50px;border-color:#fff;font:12px Arial,sans-serif}
+/* galleries */
+.g-i img{width:100%;height:100%;object-fit:cover}
+.g-i[hidden]{display:none!important}
+.g-grid{--gap:8px;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:calc((100% - (var(--rows) - 1)*var(--gap))/var(--rows));gap:var(--gap)}
+.g-grid .g-i{display:block;overflow:hidden;position:relative}
+.g-grid .g-i:hover img{opacity:.85}
+.g-slide{background:#fff}
+.g-slide .g-i{position:absolute;inset:0;display:block}
+.g-prev,.g-next{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:44px;border:0;background:rgba(255,255,255,.75);color:#000;font:300 30px/1 Oswald,Arial,sans-serif;cursor:pointer;z-index:2}
+.g-prev{left:0}.g-next{right:0}
+@media (hover:hover){.g-grid .g-prev,.g-grid .g-next,.g-slide .g-prev,.g-slide .g-next{opacity:0;transition:opacity .2s}.g-grid:hover .g-prev,.g-grid:hover .g-next,.g-slide:hover .g-prev,.g-slide:hover .g-next,.g-prev:focus-visible,.g-next:focus-visible{opacity:1}}
+.g-count{position:absolute;right:6px;bottom:-20px;font-size:12px;color:#555}
+.g-slide .g-count{bottom:6px;background:rgba(255,255,255,.8);padding:0 4px}
+.g-mason{display:flex;gap:var(--gap);align-items:flex-start}
+.g-mason .mc{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap)}
+.g-mason .g-i{display:block;box-shadow:0 1px 3px rgba(0,0,0,.33)}
+.g-mason .g-i img{height:auto}
+.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+.lb::backdrop{background:rgba(255,255,255,.96)}
+.lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 70px}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;width:auto;height:auto}
+.lb figcaption{margin-top:12px;text-align:center;font-size:14px;max-width:700px}
+.lb figcaption strong{display:block;font-weight:400}
+.lb-close,.lb-prev,.lb-next{position:fixed;border:0;background:none;color:#000;font:200 44px/1 Oswald,Arial,sans-serif;cursor:pointer;padding:8px 14px}
+.lb-close{top:10px;right:16px}
+.lb-prev{left:10px;top:50%;transform:translateY(-50%)}
+.lb-next{right:10px;top:50%;transform:translateY(-50%)}
+@media (max-width:1010px){.wcol{width:auto;max-width:980px}}
+@media (max-width:760px){
+  body.wix main{padding-top:0}
+  .ws{height:auto!important}
+  .ws-empty{display:none}
+  .wcol{width:auto;padding:0 16px;display:flex;flex-direction:column;gap:20px;margin:24px 0}
+  .wa{position:relative;left:auto!important;top:auto!important;width:auto!important;max-width:100%}
+  .wp,.wv,.g-slide{height:auto!important;aspect-ratio:16/10}
+  .wp img{object-fit:contain}
+  .g-grid{height:auto!important;grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .g-grid .g-i{aspect-ratio:1}
+  .g-grid.paged{padding-bottom:22px}
+  .g-mason{flex-wrap:wrap}.g-mason .mc{flex:1 1 40%}
+  .wb{width:56px!important;height:56px!important}
+  .lb figure{padding:50px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
