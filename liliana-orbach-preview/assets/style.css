@@ -76,9 +76,9 @@ body.pg-contact{background:#fff url(/liliana-orbach-preview/assets/img/contact-b
 .wform h2{margin:0;font:400 20px/1.2 Oswald,Arial,sans-serif}
 .wform p{margin:0;font-size:13px;line-height:1.4}
 .wform .wf-kicker{font-size:12px}
-.wform label{display:flex;flex-direction:column;gap:4px;font-size:12px;flex:1}
+.wform label{display:flex;flex-direction:column;gap:4px;font-size:12px;flex:1;min-width:0}
 .wform .wf-row{display:flex;gap:10px}
-.wform input,.wform textarea{font:14px Arial,sans-serif;border:1px solid #fff;background:rgba(255,255,255,.9);padding:5px 6px;color:#000;border-radius:0}
+.wform input,.wform textarea{width:100%;font:14px Arial,sans-serif;border:1px solid #fff;background:rgba(255,255,255,.9);padding:5px 6px;color:#000;border-radius:0}
 .wform button{align-self:flex-start;border:1px solid #fff;background:transparent;color:#fff;border-radius:50px;padding:6px 12px;font:12px Arial,sans-serif;cursor:pointer}
 .wform button:hover{background:#fff;color:#000}
 .wb.pill{border-radius:50px;border-color:#fff;font:12px Arial,sans-serif}
