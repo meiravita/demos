@@ -61,7 +61,7 @@
   var img = dlg.querySelector("img"), cap = dlg.querySelector("figcaption"), set = [], at = 0, opener = null;
   function load() {
     var a = set[at];
-    img.src = a.getAttribute("data-full"); img.alt = a.getAttribute("data-title") || a.getAttribute("data-desc") || "";
+    img.src = a.getAttribute("data-full"); img.alt = a.getAttribute("data-title") || a.getAttribute("data-desc") || (a.querySelector("img") || {}).alt || "";
     cap.querySelector("strong").textContent = a.getAttribute("data-title") || "";
     cap.querySelector("span").textContent = a.getAttribute("data-desc") || "";
     cap.hidden = !(a.getAttribute("data-title") || a.getAttribute("data-desc"));

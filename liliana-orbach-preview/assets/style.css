@@ -126,3 +126,10 @@ body.pg-contact{background:#fff url(/liliana-orbach-preview/assets/img/contact-b
   .lb figure{padding:50px 12px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.site-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.statement{max-width:720px;padding:30px 0 10px;font-family:Oswald,Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.6;color:#2B0D1E}
+.statement h1{font-weight:500;font-size:34px;color:#333;margin:0 0 18px}
+.statement h2{font-weight:400;font-size:20px;margin:26px 0 8px}
+.statement ul{padding-left:20px}
+.statement a{color:inherit}
+@media (min-width:761px){.statement{padding-top:150px}}
