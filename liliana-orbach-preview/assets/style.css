@@ -133,3 +133,8 @@ body.pg-contact{background:#fff url(/liliana-orbach-preview/assets/img/contact-b
 .statement ul{padding-left:20px}
 .statement a{color:inherit}
 @media (min-width:761px){.statement{padding-top:150px}}
+/* accessibility button in the header, like LILIMEI: plain icon, header ink, no circle */
+.site-head .wrap{position:relative}
+.site-head .wrap #a11y-btn.a11y-hosted{position:absolute;top:10px;right:0;font-size:28px;color:#333}
+.site-head .wrap #a11y-btn.a11y-hosted:hover{color:#E82107}
+@media (max-width:760px){.site-head .wrap #a11y-btn.a11y-hosted{top:6px;font-size:26px}}
