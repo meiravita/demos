@@ -5,8 +5,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:"Space Grotesk",Arial,sans-serif;color:#000;background:#fff;overflow-x:hidden}
 body.main{font-family:Jost,Arial,sans-serif;background:#2a1f30;color:#fff}
-.skip{position:absolute;left:-9999px;top:8px;z-index:1000;background:#000;color:#fff;padding:10px 14px;font-size:16px}
-.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:8px;z-index:1000;background:#000;color:#fff;padding:10px 14px;font-size:16px;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{clip-path:none}  /* hidden with clip, never left:-9999px: that stretches right-to-left pages sideways (QA 6.12.26) */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 a{color:inherit}
 :focus-visible{outline:3px solid #e2185b;outline-offset:2px}
@@ -51,6 +51,11 @@ a{color:inherit}
 .anav a:hover{color:#e76f6f}
 body.arch{padding-bottom:56px}
 body.arch #a11y-btn{bottom:72px!important}
+/* the accessibility button lives at the end of the archive menu bar, so it never covers the page (QA 6.12.26) */
+.anav{display:flex;align-items:center;direction:ltr}  /* same menu order on Hebrew pages, as on Wix */
+.anav ul{flex:1;min-width:0}
+.anav #a11y-btn.a11y-hosted{flex:none;margin:0 10px;padding:6px;font-size:24px;color:#000}
+body.arch #a11y-btn.a11y-hosted{bottom:auto!important}
 
 .site-foot{font-size:14px;text-align:center;padding:10px 16px 14px}
 .main .site-foot{background:#2a1f30;color:#e7f9b2}
@@ -92,6 +97,10 @@ body.arch #a11y-btn{bottom:72px!important}
   .band.media{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;align-items:start}
   .band.media>.wa{margin:0;min-width:0}
   .band.media>.wa:only-child{grid-column:1/-1}
+  /* archive: Wix Studio's phone layout shows one picture per row, full width (6.12.26) */
+  body.arch .band.media{grid-template-columns:1fr;gap:16px}
+  body.pg-gallery .band.media{display:block;columns:2;column-gap:8px}
+  body.pg-gallery .band.media>*{break-inside:avoid;margin:0 0 8px}
   .wp.sm,.band.media>.wp.sm{width:44px!important;height:44px!important;aspect-ratio:auto}
   .band.media:has(>.sm){display:flex;flex-wrap:wrap;gap:12px}
   .band.media{padding-bottom:14px}
@@ -114,3 +123,76 @@ body.arch #a11y-btn{bottom:72px!important}
 .main a.wsvg{border-radius:50%;box-shadow:0 0 0 calc(8*var(--k)) #2a1f30,0 0 0 calc(9.5*var(--k)) #9a9a9a}
 @media (max-width:760px){.main a.wsvg{width:28px!important;height:28px!important;margin:10px 0 18px 10px;box-shadow:0 0 0 8px #2a1f30,0 0 0 9.5px #9a9a9a}}
 html:has(body.arch){scroll-padding-bottom:72px}  /* focus never hides under the fixed menu */
+.wform .fnote{margin:0;font-size:14px;color:#444}
+
+/* main page on phones: Wix's own phone design (measured 6.12.26 at 320px wide; --u = 1 Wix phone px) */
+.mh{display:none}
+@media (max-width:760px){
+  .mh~.cvw{display:none}
+  .mh{display:block;--u:calc(100vw/320);font-family:Jost,"Brandon Grotesque",sans-serif;font-weight:300;color:#fff;overflow:hidden}
+  .mh section{position:relative}
+  .mh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mh .vpause{position:absolute;z-index:2;right:calc(10*var(--u));bottom:calc(10*var(--u));width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:13px;cursor:pointer}
+  .mh-hero{height:calc(358*var(--u));background:#2a1f30}
+  .mh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.1) 60%,rgba(0,0,0,.3));pointer-events:none}
+  .mh-slot{position:absolute;z-index:3;top:calc(10*var(--u));right:calc(10*var(--u));font-size:26px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+  .mh-title{position:absolute;z-index:1;left:calc(61*var(--u));top:calc(52*var(--u));margin:0;font-weight:300;line-height:1.05}
+  .mh-title .a{display:block;font-size:calc(36*var(--u))}
+  .mh-title .b{display:block;font-size:calc(29*var(--u))}
+  .mh-tag{position:absolute;z-index:1;left:calc(174*var(--u));top:calc(134*var(--u));width:calc(118*var(--u));margin:0;font-size:max(14px,calc(18*var(--u)));line-height:1.3}
+  .mh-about{background:#2a1f30;padding:calc(34*var(--u)) calc(16*var(--u)) calc(30*var(--u));border-bottom:4px solid #fff}
+  .mh-h{margin:0 0 calc(18*var(--u)) 1px;font-size:calc(32*var(--u));font-weight:300}
+  .mh-text{font-size:16px;line-height:1.5}
+  .mh-text *{color:inherit;font-size:inherit;font-family:inherit;max-width:100%}
+  .mh-text p{margin:0 0 .9em}
+  .mh-text h2,.mh-text h3,.mh-text h4{font-size:18px;font-weight:700;color:#e7f9b2;margin:1.2em 0 .5em}
+  .mh-text h2:first-child,.mh-text h3:first-child{font-size:20px;font-weight:400;margin-top:0}
+  .mh-text strong,.mh-text b{font-weight:700}
+  .mh-text ul,.mh-text ol{padding-left:22px;margin:0 0 .9em}
+  .mh-project{background:#e7f9b2}
+  .mh-pv{position:relative;height:calc(225*var(--u))}
+  .mh-pbox{background:#d1e88d;padding:calc(25*var(--u)) calc(26*var(--u)) calc(24*var(--u));color:#4b0b73}
+  .mh-ph{margin:0 0 calc(14*var(--u));font-size:calc(30*var(--u));font-weight:300}
+  .mh-psub{margin:0 0 calc(12*var(--u)) calc(8*var(--u));font-size:calc(21*var(--u));font-weight:400;line-height:1.25}
+  .mh-soon{margin:0;text-align:center;font-family:"Courier New",ui-monospace,monospace;font-weight:700;font-size:calc(22*var(--u));color:#fff;white-space:nowrap}
+  .mh-arch{height:calc(373*var(--u));background:#2a1f30 center/cover no-repeat}
+  .mh-at{position:absolute;left:calc(26*var(--u));top:calc(117*var(--u));width:calc(160*var(--u));font-size:calc(35*var(--u));line-height:1.08;color:#fff;text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .mh-at b{font-weight:400;color:#e7f9b2}
+  .mh-ap{position:absolute;left:calc(200*var(--u));top:calc(112*var(--u));width:calc(110*var(--u));height:calc(110*var(--u));border-radius:50%;border:3px solid #fff;overflow:hidden;box-shadow:3px 3px 0 rgba(0,0,0,.2)}
+  .mh-ap img{width:100%;height:100%;object-fit:cover;display:block}
+  .mh-join{background:#2a1f30;padding:calc(42*var(--u)) calc(70*var(--u)) calc(30*var(--u)) calc(14*var(--u));color:#e7f9b2;font-size:max(14px,calc(19*var(--u)));line-height:1.35;min-height:calc(138*var(--u));box-sizing:border-box}
+  .mh-join p{margin:0}
+  .mh-go{position:absolute;right:calc(14*var(--u));bottom:calc(22*var(--u));width:46px;height:46px;border-radius:50%;background:#000;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+  .mh-go svg{width:20px;height:20px;fill:#e7f9b2;margin-left:3px}
+  .mh-foot{background:#2a1f30;color:#e7f9b2;padding:calc(14*var(--u)) calc(16*var(--u)) calc(18*var(--u))}
+  .mh-soc{display:flex;gap:calc(11*var(--u))}
+  .mh-soc img{width:28px;height:28px;display:block}
+  .mh-mail{margin:calc(12*var(--u)) 0 4px;font-size:16px}
+  .mh-mail a{color:#fff}
+  .mh-copy{margin:0;font-size:14px}
+  body.main .site-foot{background:#2a1f30;color:#e7f9b2;padding:0 16px 20px;text-align:left;font-size:14px}
+  body.main .site-foot a{color:#e7f9b2}
+  /* archive home on phones (Wix Studio's phone layout, measured 6.12.26 at 375px) */
+  .ma{color:#000;font-family:"Space Grotesk",sans-serif;font-weight:400;padding-bottom:20px}
+  .ma-hero{position:relative}
+  .ma-hero>img{width:100%;height:calc(271*var(--u)*320/375);object-fit:cover;display:block}
+  .ma-logo{position:absolute;left:31.2%;top:calc(15*100vw/375);width:34.4%!important;height:auto!important}
+  .ma-coll{display:grid;grid-template-columns:38% 1fr;gap:0 12px;padding:55px 22px 12px 22px;border-bottom:1px solid #000;margin:0 10px}
+  .ma-coll h2{margin:3px 0 0;font-size:16px;font-weight:400}
+  .ma-coll p{margin:0;font-size:16px;line-height:1.55}
+  .ma-coll .ma-plus{grid-column:2;justify-self:end;margin-top:10px}
+  .ma-plus{display:inline-block;width:30px;height:30px}
+  .ma-plus svg{width:100%;height:100%}
+  .ma-pic{display:block;margin:10px 16px 0}
+  .ma-pic img{width:100%;height:auto;display:block}
+  .ma-blk{position:relative;padding:44px 17px 0}
+  .ma-blk h2{margin:0 0 14px;font-size:18px;font-weight:400}
+  .ma-blk h2 a{color:inherit;text-decoration:none}
+  .ma-blk .ma-plus{position:absolute;right:20px;top:40px}
+  .ma-blk p{margin:0 0 18px;font-size:16px;line-height:1.55}
+  .ma-blk .ma-pic{margin:0}
+  .ma-vid{position:relative;margin:44px 25px 0;aspect-ratio:325/184}
+  .ma-vid video{width:100%;height:100%;object-fit:cover;display:block}
+  .ma-copy{margin:40px 0 0;text-align:center;font-size:14px}
+  .ma-vid .vpause{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:13px}
+}
