@@ -210,10 +210,15 @@
   function placePanel() {
     if (!hostEl) return;
     var r = btn.getBoundingClientRect(), w = panel.offsetWidth;
-    panel.style.top = Math.round(r.bottom + 10) + 'px'; panel.style.bottom = 'auto';
+    if (r.top > innerHeight / 2) {                // host bar at the bottom of the screen: the panel opens above it
+      panel.style.top = 'auto'; panel.style.bottom = Math.round(innerHeight - r.top + 10) + 'px';
+      panel.style.maxHeight = 'calc(100vh - ' + Math.round(innerHeight - r.top + 24) + 'px)';
+    } else {
+      panel.style.top = Math.round(r.bottom + 10) + 'px'; panel.style.bottom = 'auto';
+      panel.style.maxHeight = 'calc(100vh - ' + Math.round(r.bottom + 24) + 'px)';
+    }
     var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
     panel.style.left = Math.round(left) + 'px'; panel.style.right = 'auto';
-    panel.style.maxHeight = 'calc(100vh - ' + Math.round(r.bottom + 24) + 'px)';
   }
   function openPanel() { panel.hidden = false; placePanel(); btn.setAttribute('aria-expanded', 'true'); wrap.querySelector('#a11y-h').focus(); }
   function closePanel(focusBtn) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
