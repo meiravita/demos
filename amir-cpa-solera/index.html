@@ -6,11 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>רואה חשבון אמיר - רואה חשבון בתל אביב | שירות אישי, תוצאות מקצועיות</title>
-<meta name="description" content="רואה חשבון אמיר - רואה חשבון בתל אביב, תל אביב-יפו. שירות אישי, תוצאות מקצועיות. דירוג 5.0 בגוגל עם 10 ביקורות. טלפון: 058-402-8073">
+<meta name="description" content="רואה חשבון אמיר - רואה חשבון בתל אביב, תל אביב-יפו. שירות אישי, תוצאות מקצועיות. דירוג 5.0 בגוגל. טלפון: 058-402-8073">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="רואה חשבון אמיר - רואה חשבון בתל אביב | שירות אישי, תוצאות מקצועיות">
-<meta property="og:description" content="רואה חשבון אמיר - רואה חשבון בתל אביב, תל אביב-יפו. שירות אישי, תוצאות מקצועיות. דירוג 5.0 בגוגל עם 10 ביקורות. טלפון: 058-402-8073">
+<meta property="og:description" content="רואה חשבון אמיר - רואה חשבון בתל אביב, תל אביב-יפו. שירות אישי, תוצאות מקצועיות. דירוג 5.0 בגוגל. טלפון: 058-402-8073">
 <meta property="og:image" content="https://demos.ameiz.ing/amir-cpa-solera/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,7 +104,7 @@ body.en .marquee-track{animation-name:slide-ltr}
 
 /* ---------- info strip (key facts, right under the hero) ---------- */
 .info-strip{background:var(--cream-alt);border-bottom:1px solid var(--line)}
-.info-grid{display:grid;grid-template-columns:repeat(4,1fr);max-width:1400px;margin:0 auto}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:1400px;margin:0 auto}
 .fact{padding:4.5vh 18px;text-align:center;border-inline-start:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:8px}
 .fact:first-child{border-inline-start:none}
 .fact b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3.2vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
@@ -197,6 +197,9 @@ section.alt.plum .card p{color:color-mix(in srgb,var(--cream) 82%,transparent)}
   .info-grid{grid-template-columns:1fr 1fr}
   .fact:nth-child(odd){border-inline-start:none}
   .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .info-strip:not(.no-rating) .fact:first-child{grid-column:1/-1}
+  .info-strip:not(.no-rating) .fact:nth-child(2){border-inline-start:none;border-top:1px solid var(--line)}
+  .info-strip:not(.no-rating) .fact:nth-child(3){border-inline-start:1px solid var(--line)}
   .photo-strip img{height:clamp(90px,14vh,150px)}
   section{padding:10vh 0}
   .hero h1{letter-spacing:.02em}
@@ -249,6 +252,9 @@ header button,header a{min-width:24px;min-height:24px}
   header .brand{white-space:normal!important}
   img,video,iframe{max-width:100%}
 }
+.rev-link{color:inherit;text-decoration:none}
+.rev-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:inherit;height:100%}
+.rev-link:hover .t-he,.rev-link:hover .t-en,.rev-link:focus-visible .t-he,.rev-link:focus-visible .t-en{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -269,7 +275,7 @@ header button,header a{min-width:24px;min-height:24px}
     <div class="hero-text">
       <p class="hero-eyebrow"><span class="t-he">שירות אישי, תוצאות מקצועיות</span><span class="t-en">Personal service, professional results</span></p>
       <h1><span class="t-he"><span class="hn keep" style="--len:15">רואה חשבון אמיר</span><span class="hn">רואה חשבון בתל אביב</span></span><span class="t-en"><span class="hn keep" style="--len:4"><span class="ltr nw" dir="ltr" lang="en">Amir</span></span><span class="hn"><span class="ltr nw" dir="ltr" lang="en">CPA</span></span></span></h1>
-      <div class="hero-sub"><span class="stars">★★★★★</span><span>5.0 &middot; 10 <span class="t-he">ביקורות בגוגל</span><span class="t-en">Google reviews</span></span></div>
+      <a class="hero-sub rev-link" href="https://search.google.com/local/reviews?placeid=ChIJo8254rtLHRURzFcujRKfqIs" target="_blank" rel="noopener" title="לביקורות בגוגל / Google reviews"><span class="stars">★★★★★</span><span>5.0 &middot; <span class="t-he">דירוג בגוגל</span><span class="t-en">Google rating</span></span></a>
       <div class="hero-ctas">
         <a class="btn btn-accent" href="tel:0584028073" dir="ltr">058-402-8073</a>
         <a class="btn btn-ghost" href="https://wa.me/972584028073" target="_blank"><span class="t-he">שלחו הודעה</span><span class="t-en">Message us</span></a>
@@ -287,8 +293,7 @@ header button,header a{min-width:24px;min-height:24px}
 
   <div class="info-strip ">
     <div class="info-grid">
-      <div class="fact"><span class="stars">★★★★★</span><b>5.0</b><span><span class="t-he">דירוג בגוגל</span><span class="t-en">Google rating</span></span></div>
-      <div class="fact"><b data-count="10">0</b><span><span class="t-he">ביקורות אמיתיות</span><span class="t-en">Real reviews</span></span></div>
+      <div class="fact"><a class="rev-link rev-cell" href="https://search.google.com/local/reviews?placeid=ChIJo8254rtLHRURzFcujRKfqIs" target="_blank" rel="noopener" title="לביקורות בגוגל / Google reviews"><span class="stars">★★★★★</span><b>5.0</b><span><span class="t-he">דירוג בגוגל</span><span class="t-en">Google rating</span></span></a></div>
       <div class="fact"><b class="small"><a href="https://maps.google.com/?cid=10063468269386225612&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank">דרך28, דרך הגבורה, תל אביב-יפו, 6794409</a></b><span><span class="t-he">כתובת · גוגל מפות</span><span class="t-en">Address · Google Maps</span></span></div>
       <div class="fact"><b class="small"><a href="tel:0584028073" dir="ltr">058-402-8073</a></b><span><span class="t-he">טלפון</span><span class="t-en">Phone</span></span></div>
     </div>

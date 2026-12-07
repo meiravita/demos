@@ -105,12 +105,9 @@ body:not(.en) .talk:hover .arr{transform:translateX(-4px)}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- photo grids ---------- */
-.photo-strip{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,3vw,40px);align-items:start;
-  padding:12vh clamp(20px,4.5vw,64px);max-width:1360px;margin:0 auto}
-.photo-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px}
-.photo-strip img:nth-child(2){margin-top:9vh}
-.photo-strip img:nth-child(3){grid-column:1/-1;aspect-ratio:21/8}
-.strip-2{padding-top:0}
+.photo-strip{display:flex;gap:0;padding:0;margin:12vh 0;max-width:none}
+.photo-strip img{flex:1 1 0;min-width:0;width:auto;height:clamp(200px,30vw,480px);aspect-ratio:auto;object-fit:cover;border-radius:0;display:block}
+.strip-2{margin-top:0}
 
 /* ---------- info strip (key facts, right under the hero) ---------- */
 .info-strip{background:var(--cream-deep);border-bottom:1px solid var(--line)}
@@ -172,9 +169,8 @@ footer{background:var(--black);color:var(--cream);padding:14vh 0 0;margin-top:4v
   .nav{grid-template-columns:auto 1fr;padding:12px 16px 20px}
   .logo{justify-self:start;max-width:54vw;min-width:0;overflow-wrap:anywhere}
   .hero{height:62svh;min-height:460px}
-  .photo-strip{grid-template-columns:repeat(3,1fr);gap:8px;padding-block:7vh}
-  .photo-strip img,.photo-strip img:nth-child(3){aspect-ratio:3/4;grid-column:auto}
-  .photo-strip img:nth-child(2){margin-top:0}
+  .photo-strip{margin-block:7vh}
+  .photo-strip img{height:clamp(130px,36vw,280px)}
   .foot-grid{grid-template-columns:1fr;align-items:start;gap:40px}
   .stats{grid-template-columns:1fr}
   .stat{border-inline-start:none;border-top:1px solid var(--line)}
@@ -190,7 +186,7 @@ footer{background:var(--black);color:var(--cream);padding:14vh 0 0;margin-top:4v
 .hero .tagline,.hero .rating-row{animation-delay:.2s}
 @keyframes mo-settle{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 @keyframes mo-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.js .photo-strip img.rv{transform:translateY(16px)}
+.js .photo-strip img.rv{transform:none}
 .js .photo-strip img.rv.in{transform:none}
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .floating-wa:focus-visible{transform:scale(1.08)}
