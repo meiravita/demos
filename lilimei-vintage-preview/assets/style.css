@@ -254,8 +254,9 @@ footer.site a:hover{text-decoration:underline}
 .wa.on-light svg{fill:#1d1a17!important}
 .wa:focus-visible{outline:3px solid #5E6848;outline-offset:3px}
 
-/* accessibility button in the header, next to the menu, same size as the hamburger (29.11.26) */
-header.nav #a11y-btn{font-size:26px;color:#fff;margin-inline-start:auto;margin-inline-end:14px}
+/* accessibility button in the header: small, on the far side of the menu (6.12.26) */
+header.nav #a11y-btn{font-size:18px;color:#fff;order:3;margin-inline-start:10px;margin-inline-end:0}
+header.nav .burger{order:2;margin-inline-start:auto}
 header.nav.solid #a11y-btn{color:var(--ink)}
 header.nav #a11y-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(min-width:1101px){header.nav #a11y-btn{position:absolute;top:14px;inset-inline-end:34px;margin:0}}
