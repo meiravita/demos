@@ -38,7 +38,7 @@
   function build(anchor, items, current, listEl) {
     var acs0 = getComputedStyle(anchor), acs = {};   // read before our classes change it
     ['position', 'top', 'right', 'bottom', 'left', 'zIndex', 'backgroundColor', 'boxShadow'].forEach(function (p) { acs[p] = acs0[p]; });
-    var acsColor = getComputedStyle(anchor.querySelector('button,a') || anchor).color;
+    var acsColor = getComputedStyle(anchor.querySelector('button:not(.active),a:not(.active)') || anchor.querySelector('button,a') || anchor).color;   // not the highlighted one (white on its dark pill)
     var wrap = document.createElement('div'); wrap.className = 'lt-wrap';
     var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lt-btn'; btn.setAttribute('aria-expanded', 'false');
     var list = listEl || document.createElement('div'); list.classList.add('lt-list');
@@ -46,6 +46,11 @@
     btn.setAttribute('aria-controls', list.id);
     if (/fixed|absolute/.test(acs.position)) {        // a floating switch: the new button floats in the same spot, same backdrop
       ['position', 'top', 'right', 'bottom', 'left', 'zIndex'].forEach(function (p) { wrap.style[p] = acs[p]; });
+      // pin ONE corner only: computed style gives all four sides in px, and a phone's screen grows when the
+      // address bar hides on scroll, so top+bottom together stretched the button into a tall oval (Lili 8.12.26)
+      if (acs.top !== 'auto') wrap.style.bottom = 'auto';
+      if (acs.right !== 'auto' && acs.left !== 'auto') wrap.style.left = 'auto';
+      wrap.style.height = 'auto'; wrap.style.alignItems = 'flex-start';
       btn.style.background = acs.backgroundColor; btn.style.boxShadow = acs.boxShadow; btn.style.borderColor = 'transparent';
       wrap.style.color = acsColor;
     }
