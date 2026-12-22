@@ -149,7 +149,7 @@
         '<b aria-live="polite"></b>' +
         '<button type="button" class="a-up"><span aria-hidden="true" style="font-size:20px">A</span></button></div>' +
       '<div class="a-grid">' + TOGGLES.map(function (k) { return '<button type="button" class="a-opt" data-k="' + k + '" aria-pressed="false"></button>'; }).join('') + '</div>' +
-      '<div class="a-foot"><button type="button" class="a-reset"></button><a class="a-stmt" href="/accessibility/"></a></div>' +
+      '<div class="a-foot"><button type="button" class="a-reset"></button><a class="a-stmt" href="https://www.lilimeitlv.com/accessibility/"></a></div>' +
     '</div>' +
     '<div id="a11y-guide" aria-hidden="true"></div>';
   document.body.appendChild(wrap);
@@ -202,7 +202,7 @@
     wrap.querySelector('.a-x').setAttribute('aria-label', t('close'));
     wrap.querySelector('.a-reset').textContent = t('reset');
     var a = wrap.querySelector('.a-stmt'); a.textContent = t('statement');
-    a.href = STATEMENT || ('/accessibility/' + (lang() === 'he' ? '?lang=he' : ''));
+    a.href = STATEMENT || ('https://www.lilimeitlv.com/accessibility/' + (lang() === 'he' ? '?lang=he' : ''));
     wrap.querySelectorAll('.a-opt').forEach(function (b) { var k = b.getAttribute('data-k'); b.textContent = t(k); b.setAttribute('aria-pressed', state[k] ? 'true' : 'false'); });
     panel.dir = root.dir || 'ltr'; panel.lang = lang();
   }
