@@ -1,0 +1,61 @@
+/* 20.12.26 (Meirav, after the deploy): logo links home; language button and accessibility icon sit in the
+   menu line on desktop and phone; bigger menu button on phone; moving pictures on phones too. Loaded last. */
+header.nav.show-logo .brand{pointer-events:auto}
+
+/* language button inside the header */
+header.nav .lang:not(.lt-list),header.nav .lang-toggle:not(.lt-list){position:static;display:flex;background:none;box-shadow:none;top:auto;right:auto}
+header#hdr .lt-wrap{color:#fff;position:relative;top:auto;right:auto;left:auto;bottom:auto;z-index:5}
+header#hdr.solid .lt-wrap{color:#2b2b2b}
+header#hdr .lt-list{inset-inline-end:auto;inset-inline-start:0}
+@media(min-width:1101px){
+  header#hdr .lt-wrap{position:absolute;top:45px;inset-inline-start:34px}
+  header#hdr #a11y-btn{top:49px}
+  header#hdr nav{padding-inline:96px}
+}
+@media(max-width:1100px){
+  header#hdr{justify-content:flex-start}
+  header#hdr .lt-wrap{order:0;margin-inline-end:auto}
+  header#hdr .hspace{display:none}
+  header#hdr .burger{order:2;margin-inline-start:0;font-size:32px;line-height:1}
+  header#hdr #a11y-btn{order:3;margin-inline-start:12px}
+}
+
+/* pictures in a grid that must not be cropped on a phone */
+@media(max-width:760px){.photogrid.nocrop img{height:auto;object-fit:contain}}
+
+/* phones and tablets cannot hold a picture still while the page scrolls, so there parallax.js moves it gently */
+@media(max-width:760px),(hover:none){
+  .hero,.pagehero,.photohero{overflow:hidden}
+  .photohero:not(.wed-band) .bg.fixed,.pagehero .bg.fixed,.hero .bg{background-attachment:scroll;inset:-12.5% 0;height:auto;will-change:transform}
+  .imgband{background-attachment:scroll;background-size:auto 135%}
+}
+
+/* business page: "a place for" list (not boxes) and a parallax band that shows the whole photo */
+.placefor{max-width:640px;margin:34px auto 0}
+.placefor-k{font-size:22px;font-weight:500;text-align:center;margin-bottom:6px}
+.placefor ul.check{columns:2;column-gap:48px}
+.placefor ul.check li{font-size:20px;break-inside:avoid}
+.placefor ul.check li::before{color:var(--btn)}
+@media(max-width:600px){.placefor ul.check{columns:1;width:fit-content;margin-inline:auto}}
+.pxfull{position:relative;clip-path:inset(0 0 0 0);background:var(--brown);height:min(calc(100vh - 100px),133.33vw)}
+.pxfull-img{position:fixed;top:100px;left:0;right:0;bottom:0;background-size:contain;background-position:center;background-repeat:no-repeat}
+@media(max-width:1100px){.pxfull{height:min(calc(100vh - 60px),133.33vw)}.pxfull-img{top:60px}}
+
+/* every button is gold with dark text (her ruling 20.12.26) */
+.btn,a.btn,button.btn,form.lead-form button,.lb .cap .lb-buy,html .gallerydoc #contact .btn{background:#C6A24C;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.btn:hover,a.btn:hover,button.btn:hover,form.lead-form button:hover,.lb .cap .lb-buy:hover,html .gallerydoc #contact .btn:hover{background:#b8943f;color:#fff}
+/* business page: testimonial videos with written quotes */
+.testi-v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:900px;margin:26px auto 0}
+.testi-v video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000;display:block}
+.testi-q{max-width:900px;margin:28px auto 0}
+.testi-q .card p{font-size:18px;line-height:1.65}
+.testi-q .card .tsig{font-size:14px;margin-top:10px;opacity:.85}
+@media(max-width:760px){.testi-v{grid-template-columns:1fr;max-width:320px}}
+/* the round WhatsApp button is gold too (her ruling 20.12.26) */
+a.wa,a.wa.on-light{background:#C6A24C!important;border-color:#C6A24C}
+a.wa svg,a.wa.on-light svg{fill:#fff!important}
+/* social links as gold round icons */
+.social{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.social a{width:44px;height:44px;border-radius:50%;background:#C6A24C;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.social a:hover{background:#b8943f;transform:translateY(-1px)}
+.social svg{width:22px;height:22px;fill:#fff}
