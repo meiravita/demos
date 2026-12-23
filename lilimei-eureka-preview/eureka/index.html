@@ -78,7 +78,7 @@ html[dir=rtl] form.lead-form input[type=tel]:placeholder-shown{direction:rtl;tex
 </div></section>
 <section class="band cream" id="register"><div class="wrap center">
 <h2 class="hb">הרשמה לסדנה</h2>
-<div class="eterms"><h3>תשלום</h3><p>התשלום בהעברה בנקאית. את הפרטים נשלח אליכם אחרי ההרשמה.</p><h3>תנאי ביטול</h3><ul><li>עד 7 ימים לפני הסדנה: החזר מלא.</li><li>בין 7 ימים ל-48 שעות לפני הסדנה: החזר של חצי מהסכום.</li><li>פחות מ-48 שעות לפני הסדנה: אין החזר.</li><li>אם אנחנו מבטלים את הסדנה: החזר מלא.</li></ul></div>
+<div class="eterms"><h3>תשלום</h3><p>התשלום ב-PayPal. כפתור התשלום יופיע כאן מיד אחרי שליחת ההרשמה.</p><h3>תנאי ביטול</h3><ul><li>עד 7 ימים לפני הסדנה: החזר מלא.</li><li>בין 7 ימים ל-48 שעות לפני הסדנה: החזר של חצי מהסכום.</li><li>פחות מ-48 שעות לפני הסדנה: אין החזר.</li><li>אם אנחנו מבטלים את הסדנה: החזר מלא.</li></ul></div>
 <form class="lead-form" id="eurekaForm" novalidate>
 <input name="first" placeholder="שם פרטי*" aria-label="שם פרטי*" autocomplete="given-name" required>
 <input name="last" placeholder="שם משפחה*" aria-label="שם משפחה*" autocomplete="family-name" required>
@@ -93,7 +93,7 @@ html[dir=rtl] form.lead-form input[type=tel]:placeholder-shown{direction:rtl;tex
 <p class="eerr" id="eurekaErr" role="alert" hidden></p>
 <button class="btn" type="submit">שליחת הרשמה</button>
 </form>
-<p id="eurekaThanks" role="status" tabindex="-1" hidden style="font-weight:500;margin-top:22px">קיבלנו את ההרשמה, תודה! נחזור אליכם בהקדם לאישור המקום ולפרטי התשלום.</p>
+<div id="eurekaThanks" role="status" tabindex="-1" hidden style="margin-top:22px"><p style="font-weight:500;margin-bottom:20px">קיבלנו את ההרשמה, תודה! נשאר רק לשלם 200 שקלים ב-PayPal. נא לכתוב בהערה לתשלום את השם שלכם ואת המועד שבחרתם.</p><a class="btn big" href="https://paypal.me/LilianaOrbach/200ILS" target="_blank" rel="noopener">לתשלום ב-PayPal</a></div>
 <script>
 (function(){
   var f=document.getElementById('eurekaForm'),err=document.getElementById('eurekaErr'),ok=document.getElementById('eurekaThanks'),btn=f.querySelector('button'),orig=btn.textContent;

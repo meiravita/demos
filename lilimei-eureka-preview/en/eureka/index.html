@@ -78,7 +78,7 @@ html[dir=rtl] form.lead-form input[type=tel]:placeholder-shown{direction:rtl;tex
 </div></section>
 <section class="band cream" id="register"><div class="wrap center">
 <h2 class="hb">Workshop registration</h2>
-<div class="eterms"><h3>Payment</h3><p>Payment is by bank transfer. We will send you the details after you register.</p><h3>Cancellation terms</h3><ul><li>Up to 7 days before the workshop: full refund.</li><li>Between 7 days and 48 hours before the workshop: half of the amount is refunded.</li><li>Less than 48 hours before the workshop: no refund.</li><li>If we cancel the workshop: full refund.</li></ul></div>
+<div class="eterms"><h3>Payment</h3><p>Payment is through PayPal. The payment button will appear here right after you send the registration.</p><h3>Cancellation terms</h3><ul><li>Up to 7 days before the workshop: full refund.</li><li>Between 7 days and 48 hours before the workshop: half of the amount is refunded.</li><li>Less than 48 hours before the workshop: no refund.</li><li>If we cancel the workshop: full refund.</li></ul></div>
 <form class="lead-form" id="eurekaForm" novalidate>
 <input name="first" placeholder="First name*" aria-label="First name*" autocomplete="given-name" required>
 <input name="last" placeholder="Last name*" aria-label="Last name*" autocomplete="family-name" required>
@@ -93,7 +93,7 @@ html[dir=rtl] form.lead-form input[type=tel]:placeholder-shown{direction:rtl;tex
 <p class="eerr" id="eurekaErr" role="alert" hidden></p>
 <button class="btn" type="submit">Send registration</button>
 </form>
-<p id="eurekaThanks" role="status" tabindex="-1" hidden style="font-weight:500;margin-top:22px">We received your registration, thank you! We will be in touch soon to confirm your place and the payment details.</p>
+<div id="eurekaThanks" role="status" tabindex="-1" hidden style="margin-top:22px"><p style="font-weight:500;margin-bottom:20px">We received your registration, thank you! All that is left is to pay 200 shekels through PayPal. Please write your name and the session you chose in the payment note.</p><a class="btn big" href="https://paypal.me/LilianaOrbach/200ILS" target="_blank" rel="noopener">Pay with PayPal</a></div>
 <script>
 (function(){
   var f=document.getElementById('eurekaForm'),err=document.getElementById('eurekaErr'),ok=document.getElementById('eurekaThanks'),btn=f.querySelector('button'),orig=btn.textContent;
