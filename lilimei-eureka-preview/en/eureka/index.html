@@ -46,6 +46,7 @@ form.lead-form legend{font-size:17px;font-weight:500;margin-bottom:10px}
 form.lead-form .pick{display:flex;gap:12px;align-items:center;font-size:18px;padding:9px 0;cursor:pointer;text-align:start}
 form.lead-form .pick input{width:24px;height:24px;flex:none;padding:0;accent-color:#5E6848}
 form.lead-form .pick a{text-decoration:underline}
+.eterms{max-width:560px;margin:0 auto 28px;text-align:start}.eterms h3{font-weight:500;font-size:19px;margin:14px 0 4px}.eterms ul{margin:0;padding-inline-start:22px}.eterms li,.eterms p{font-size:17px;line-height:1.6;margin:0}
 .eerr{grid-column:1/-1;color:#a3271b;font-size:16px!important;margin:0!important}
 @media(max-width:760px){.ebio{grid-template-columns:1fr;text-align:center}.ebio img{max-width:295px;margin:0 auto}}
 html[dir=rtl] form.lead-form input[type=tel]:placeholder-shown{direction:rtl;text-align:right}
@@ -77,13 +78,14 @@ html[dir=rtl] form.lead-form input[type=tel]:placeholder-shown{direction:rtl;tex
 </div></section>
 <section class="band cream" id="register"><div class="wrap center">
 <h2 class="hb">Workshop registration</h2>
+<div class="eterms"><h3>Payment</h3><p>Payment is by bank transfer. We will send you the details after you register.</p><h3>Cancellation terms</h3><ul><li>Up to 7 days before the workshop: full refund.</li><li>Between 7 days and 48 hours before the workshop: half of the amount is refunded.</li><li>Less than 48 hours before the workshop: no refund.</li><li>If we cancel the workshop: full refund.</li></ul></div>
 <form class="lead-form" id="eurekaForm" novalidate>
 <input name="first" placeholder="First name*" aria-label="First name*" autocomplete="given-name" required>
 <input name="last" placeholder="Last name*" aria-label="Last name*" autocomplete="family-name" required>
 <input name="email" type="email" placeholder="Email*" aria-label="Email*" autocomplete="email" required>
 <input name="phone" type="tel" placeholder="Phone*" aria-label="Phone*" autocomplete="tel" required>
 <fieldset><legend>Which session suits you?*</legend><label class="pick"><input type="radio" name="date" value="יום ב׳ 4.1.2027 10:30-12:00"><span>Monday, January 4, <span dir="ltr">10:30-12:00</span></span></label><label class="pick"><input type="radio" name="date" value="יום ג׳ 5.1.2027 17:00-18:30"><span>Tuesday, January 5, <span dir="ltr">17:00-18:30</span></span></label></fieldset>
-<label class="pick full"><input type="checkbox" name="consent" value="yes" required><span>I have read and agree to the <a href="https://www.lilimeitlv.com/privacy/" target="_blank" rel="noopener">privacy policy</a>*</span></label>
+<label class="pick full"><input type="checkbox" name="consent" value="yes" required><span>I have read and agree to the cancellation terms and the <a href="https://www.lilimeitlv.com/privacy/" target="_blank" rel="noopener">privacy policy</a>*</span></label>
 <input type="hidden" name="service" value="סדנת Eureka">
 <input type="hidden" name="page" value="סדנת Eureka">
 <input type="hidden" name="message" value="הרשמה לסדנת Eureka">
@@ -102,7 +104,7 @@ html[dir=rtl] form.lead-form input[type=tel]:placeholder-shown{direction:rtl;tex
     for(var i=0;i<need.length;i++){if(!f[need[i]].value.trim())return fail('Please fill in your name, email and phone.',f[need[i]]);}
     if(!f.email.checkValidity())return fail('Please check your email address.',f.email);
     if(!f.querySelector('input[name=date]:checked'))return fail('Please choose a session.',f.querySelector('input[name=date]'));
-    if(!f.consent.checked)return fail('Please agree to the privacy policy.',f.consent);
+    if(!f.consent.checked)return fail('Please agree to the cancellation terms and the privacy policy.',f.consent);
     btn.disabled=true;btn.textContent='Sending...';
     Promise.resolve()
     .then(function(){if(window.fbq)fbq('track','CompleteRegistration',{content_name:'eureka-workshop'});f.style.display='none';ok.hidden=false;ok.focus();})
